@@ -97,14 +97,10 @@ In a fight, a red bar sits above each pet. They keep trading hits until one bar 
 
 1. Download `Screenmons-1.0.0-windows.exe`.
 2. Run that file. It places the bundled runtime first, then Screenmons, for the current user in `%LOCALAPPDATA%\Screenmons`, and adds a Start menu entry. Run the same file again to update an install that is already there.
-3. Start Screenmons from the Start menu.
-4. Close it with Ctrl+C in that console, or from another terminal:
+3. Start Screenmons from the Start menu. A window opens, the same three steps as on Ubuntu: how many, which dex numbers, then which subcommands. Dark and Light sit in the top corner. Stop pets and Uninstall are in the window. There is no console.
+4. Close the window with its close button. That stops the pets, unless you chose Run in background. Open Screenmons again and the same window comes back.
 
-```
-"%LOCALAPPDATA%\Screenmons\Screenmons.App.exe" --stop
-```
-
-5. Uninstall from Windows Settings. Uninstall stops the pets first.
+5. Uninstall from the window, or from Windows Settings. Uninstall stops the pets first.
 
 If Windows SmartScreen warns you, choose More info, then Run anyway. Clicks land on a pet only. Clicks that miss pass through to the windows underneath.
 

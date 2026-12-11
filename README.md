@@ -1,19 +1,95 @@
 # Screenmons
 
-Screenmons puts pets on your screens. They walk, follow a leader, and fight until one is called back into a Poké Ball. The winner dances, then goes back to wandering. Double-click a pet to read its info slip. That pet stays put until you close the slip.
+Screenmons puts pets on your screens. They walk, follow a leader, and fight until one is called back into a Poké Ball. The winner dances, then goes back to wandering. Drag a pet and let go toward another screen to flick it across. Double-click a pet to read its info slip. That pet stays put until you close the slip.
 
 Version 1.0.0. This page is the playtest guide.
 
+## On the screen
+
+| | | | |
+| --- | --- | --- | --- |
+| ![Charizard](docs/examples/0006-charizard.png) | ![Pikachu](docs/examples/0025-pikachu.png) | ![Jigglypuff](docs/examples/0039-jigglypuff.png) | ![Gengar](docs/examples/0094-gengar.png) |
+| Charizard, dex 6 | Pikachu, dex 25 | Jigglypuff, dex 39 | Gengar, dex 94 |
+| ![Eevee](docs/examples/0133-eevee.png) | ![Dragonite](docs/examples/0149-dragonite.png) | ![Mewtwo](docs/examples/0150-mewtwo.png) | ![Lucario](docs/examples/0448-lucario.png) |
+| Eevee, dex 133 | Dragonite, dex 149 | Mewtwo, dex 150 | Lucario, dex 448 |
+
 ## Downloads
+
+The installers are on the playtest release. They are larger than GitHub allows inside the branch, so they are not stored in this tree.
 
 - Windows: [Screenmons-1.0.0-windows.exe](https://github.com/souravjitwrotethis/Screenmons-playtest/releases/download/v1.0.0/Screenmons-1.0.0-windows.exe)
 - Ubuntu: [Screenmons-1.0.0-ubuntu.zip](https://github.com/souravjitwrotethis/Screenmons-playtest/releases/download/v1.0.0/Screenmons-1.0.0-ubuntu.zip)
+
+## The window
+
+The window is wide. The left side is the choice for the current step. The right side tells you which step you are on, what to do, and gives you one red button. Dark and Light sit in the top corner. A gray button is one you cannot use yet. Red means it is selected.
+
+![The send step, with fight and shiny selected](docs/examples/launcher-send.png)
+
+| Step | Left side | Red button |
+| --- | --- | --- |
+| 1. How many | 1, 2, 3, 4, 5, 6, or random | Next |
+| 2. Which | One number box per pet, from 1 to the last dex number, and Random beside each box | Next, once every box has a number |
+| 3. Send | The subcommands below | Put them on screen |
+
+Run in background appears after the pets are on the screens. Open Screenmons again to show the same window. Closing the window stops the pets unless it is running in the background.
+
+## Subcommands
+
+You can turn on more than one. Click a chosen one again to turn it off. Wander clears the rest and just lets them walk.
+
+These need two pets, so they stay off when the count is 1, and when the count is random, because random can be one: fight, greet, buddy, play.
+
+Some cannot be combined. Home sends them away, so it does not run with sleep, yawn, dizzy, fight, play, interact, pet, sing, greet, or buddy. A nap (sleep or yawn) does not run with fight, play, dizzy, interact, sing, greet, or buddy. A fight does not run with play, dizzy, interact, greet, or buddy. Shiny, mega, and watch can sit on top of the others.
+
+| Subcommand | What the opening pets do | Example |
+| --- | --- | --- |
+| sleep | Start asleep | `screenmons --25 --sleep` |
+| yawn | A short nap | `screenmons --133 --yawn` |
+| fight | Fight until one faints. Needs two | `screenmons --94,150 --fight` |
+| interact | Each one strikes once | `screenmons --150 --interact` |
+| play | A friendly lunge. Needs two | `screenmons --25,133 --play` |
+| greet | A new pet walks up to one already there. Needs two | `screenmons --39,25 --greet` |
+| buddy | The first leads. The others follow, including onto the next screen. Needs two | `screenmons --25,133 --buddy` |
+| pet | Hearts | `screenmons --39 --pet` |
+| sing | A short song | `screenmons --39 --sing` |
+| dizzy | They sit under stars | `screenmons --448 --dizzy` |
+| watch | They face the pointer | `screenmons --25 --watch` |
+| home | They run off | `screenmons --25 --home` |
+| shiny | Shiny colors for the session, when that art exists | `screenmons --6 --shiny` |
+| mega | Mega form for the session, when that species has one | `screenmons --6 --mega` |
+
+A few together:
+
+```
+screenmons --25
+screenmons --6 --shiny,mega
+screenmons --1,6,150 --buddy,watch
+screenmons --39 --pet,sing
+screenmons --help
+```
+
+Dex numbers come first. Behavior flags come after them, alone or as a comma chain. `--help` is only valid by itself. `--25` is Pikachu, `--6` is Charizard, `--133` is Eevee.
+
+## Interactions
+
+Drag a pet and let go. A small flick makes it hop. A real throw sends it across the screen, and a throw toward the next screen lands on that screen. A very hard throw leaves it dizzy when it lands.
+
+Double-click a pet. It stays put and the info slip opens. The slip shows the dex number, the name, and the entry. The mark in the corner closes it, and the pet walks again.
+
+![Pikachu's info slip](docs/examples/info-pikachu.png)
+
+![Charizard's info slip](docs/examples/info-charizard.png)
+
+Right-click a pet that is not held by the slip and it runs off.
+
+In a fight, a red bar sits above each pet. They keep trading hits until one bar is empty. The loser is pulled back into a Poké Ball by one thick red ray, and its silhouette turns translucent red as the ray hits. The ball swings in from an edge of a screen. The winner dances and keeps the health it has left.
 
 ## Windows
 
 1. Download `Screenmons-1.0.0-windows.exe`.
 2. Run that file. It places the bundled runtime first, then Screenmons, for the current user in `%LOCALAPPDATA%\Screenmons`, and adds a Start menu entry. Run the same file again to update an install that is already there.
-3. Start Screenmons from the Start menu. The window is wide. It walks three steps: how many, which dex numbers, then which subcommands. You can turn on more than one. A choice that needs two pets stays off when you only asked for one. Dark and Light sit in the top corner. Run in background appears after they are on the screens. Open Screenmons again to show the same window. Closing the window stops the pets unless it is running in the background.
+3. Start Screenmons from the Start menu.
 4. Close it with Ctrl+C in that console, or from another terminal:
 
 ```
@@ -22,7 +98,7 @@ Version 1.0.0. This page is the playtest guide.
 
 5. Uninstall from Windows Settings. Uninstall stops the pets first.
 
-Clicks land on a pet only. Clicks that miss pass through to the windows underneath.
+If Windows SmartScreen warns you, choose More info, then Run anyway. Clicks land on a pet only. Clicks that miss pass through to the windows underneath.
 
 ## Ubuntu
 
@@ -37,7 +113,7 @@ Screenmons needs an X11 session.
 
 This adds the `screenmons` command on `~/.local/bin` and a Screenmons entry in the app menu. `~/.local/bin` needs to be on `PATH`. A second install stops and tells you to update instead.
 
-3. Open Screenmons from the app menu. The window is wide. It walks three steps: how many, which dex numbers, then which subcommands. You can turn on more than one. A choice that needs two pets stays off when you only asked for one. Dark and Light sit in the top corner. Run in background appears after they are on the screens. Open Screenmons again to show the same window. Closing the window stops the pets unless it is running in the background.
+3. Open Screenmons from the app menu.
 
 4. Stop it with Ctrl+C in that terminal, or:
 
@@ -56,15 +132,3 @@ screenmons --stop
 ```
 ./screenmons-uninstall
 ```
-
-Dex numbers come first. Behavior flags come after them, alone or as a comma chain. `--help` is only valid by itself.
-
-```
-screenmons --25
-screenmons --1 --sleep
-screenmons --6 --shiny,mega
-screenmons --1,6,150 --buddy
-screenmons --help
-```
-
-`--buddy` makes the first pet the leader. The others follow, including across screens. `--fight` starts a fight. `--shiny` and `--mega` hold for the whole session when that species has the art.

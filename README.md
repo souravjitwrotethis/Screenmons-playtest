@@ -42,22 +42,22 @@ These need two pets, so they stay off when the count is 1, and when the count is
 
 Some cannot be combined. Home sends them away, so it does not run with sleep, yawn, dizzy, fight, play, interact, pet, sing, greet, or buddy. A nap (sleep or yawn) does not run with fight, play, dizzy, interact, sing, greet, or buddy. A fight does not run with play, dizzy, interact, greet, or buddy. Shiny, mega, and watch can sit on top of the others.
 
-| Subcommand | What the opening pets do | Example |
-| --- | --- | --- |
-| sleep | Start asleep | `screenmons --25 --sleep` |
-| yawn | A short nap | `screenmons --133 --yawn` |
-| fight | Fight until one faints. Needs two | `screenmons --94,150 --fight` |
-| interact | Each one strikes once | `screenmons --150 --interact` |
-| play | A friendly lunge. Needs two | `screenmons --25,133 --play` |
-| greet | A new pet walks up to one already there. Needs two | `screenmons --39,25 --greet` |
-| buddy | The first leads. The others follow, including onto the next screen. Needs two | `screenmons --25,133 --buddy` |
-| pet | Hearts | `screenmons --39 --pet` |
-| sing | A short song | `screenmons --39 --sing` |
-| dizzy | They sit under stars | `screenmons --448 --dizzy` |
-| watch | They face the pointer | `screenmons --25 --watch` |
-| home | They run off | `screenmons --25 --home` |
-| shiny | Shiny colors for the session, when that art exists | `screenmons --6 --shiny` |
-| mega | Mega form for the session, when that species has one | `screenmons --6 --mega` |
+| | Subcommand | What the opening pets do | Example |
+| --- | --- | --- | --- |
+| ![sleep](docs/examples/sub-sleep.png) | sleep | Start asleep | `screenmons --25 --sleep` |
+| ![yawn](docs/examples/sub-yawn.png) | yawn | A short nap | `screenmons --133 --yawn` |
+| ![fight](docs/examples/sub-fight.png) | fight | Fight until one faints. Needs two | `screenmons --94,150 --fight` |
+| ![interact](docs/examples/sub-interact.png) | interact | Each one strikes once | `screenmons --150 --interact` |
+| ![play](docs/examples/sub-play.png) | play | A friendly lunge. Needs two | `screenmons --25,133 --play` |
+| ![greet](docs/examples/sub-greet.png) | greet | A new pet walks up to one already there. Needs two | `screenmons --39,25 --greet` |
+| ![buddy](docs/examples/sub-buddy.png) | buddy | The first leads. The others follow, including onto the next screen. Needs two | `screenmons --25,133 --buddy` |
+| ![pet](docs/examples/sub-pet.png) | pet | Hearts | `screenmons --39 --pet` |
+| ![sing](docs/examples/sub-sing.png) | sing | A short song | `screenmons --39 --sing` |
+| ![dizzy](docs/examples/sub-dizzy.png) | dizzy | They sit under stars | `screenmons --448 --dizzy` |
+| ![watch](docs/examples/sub-watch.png) | watch | They face the pointer | `screenmons --25 --watch` |
+| ![home](docs/examples/sub-home.png) | home | They run off | `screenmons --25 --home` |
+| ![shiny](docs/examples/sub-shiny.png) | shiny | Shiny colors for the session, when that art exists | `screenmons --6 --shiny` |
+| ![mega](docs/examples/sub-mega.png) | mega | Mega form for the session, when that species has one | `screenmons --6 --mega` |
 
 A few together:
 
@@ -75,7 +75,11 @@ Dex numbers come first. Behavior flags come after them, alone or as a comma chai
 
 Drag a pet and let go. A small flick makes it hop. A real throw sends it across the screen, and a throw toward the next screen lands on that screen. A very hard throw leaves it dizzy when it lands.
 
+![A flick onto the next screen](docs/examples/act-flick.png)
+
 Double-click a pet. It stays put and the info slip opens. The slip shows the dex number, the name, and the entry. The mark in the corner closes it, and the pet walks again.
+
+![Double-click opens the slip](docs/examples/act-slip.png)
 
 ![Pikachu's info slip](docs/examples/info-pikachu.png)
 
@@ -83,7 +87,11 @@ Double-click a pet. It stays put and the info slip opens. The slip shows the dex
 
 Right-click a pet that is not held by the slip and it runs off.
 
+![Right-click sends the pet off](docs/examples/act-run.png)
+
 In a fight, a red bar sits above each pet. They keep trading hits until one bar is empty. The loser is pulled back into a Poké Ball by one thick red ray, and its silhouette turns translucent red as the ray hits. The ball swings in from an edge of a screen. The winner dances and keeps the health it has left.
+
+![The recall ray](docs/examples/act-recall.png)
 
 ## Windows
 
